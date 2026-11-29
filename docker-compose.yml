@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: datapulse-postgres
+    environment:
+      POSTGRES_DB: datapulse
+      POSTGRES_USER: datapulse_admin
+      POSTGRES_PASSWORD: datapulse_admin_pwd
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data-warehouse/raw/olist:/data/raw/olist:ro
+      - ./data-warehouse/init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  postgres_data:

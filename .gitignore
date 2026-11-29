@@ -6,13 +6,10 @@
 .idea/
 *.iml
 .vscode/
-
-# Data Warehouse & Datasets Kaggle (trop lourds pour Git)
-data-warehouse/*.duckdb
-data-warehouse/*.duckdb.wal
-data-warehouse/*.csv
-data-warehouse/*.parquet
-
+# Datasets bruts (CSV / Parquet)
+data-warehouse/raw/
+**/*.csv
+**/*.parquet
 # OS & Logs
 .DS_Store
 Thumbs.db
