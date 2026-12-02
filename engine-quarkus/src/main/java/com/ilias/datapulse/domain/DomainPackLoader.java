@@ -42,12 +42,12 @@ public class DomainPackLoader {
             // Désérialisation magique : le YAML est transformé en nos Records Java 21
             this.activeDomainPack = mapper.readValue(yamlFile, DomainPack.class);
 
-            LOG.infof("[DATAPULSE] Domain Pack charge avec succes : %s", activeDomainPack.displayName());
-            LOG.infof("[DATAPULSE] Nombre de tables autorisees : %d",
+            LOG.infof("[DATAPULSE] Domain Pack loaded successfully: %s", activeDomainPack.displayName());
+            LOG.infof("[DATAPULSE] Number of allowed tables: %d",
                     activeDomainPack.allowedTableNames().size());
 
         } catch (IOException e) {
-            LOG.errorf(e, "[DATAPULSE] Impossible de charger le Domain Pack YAML");
+            LOG.errorf(e, "[DATAPULSE] Unable to load Domain Pack YAML");
             throw new RuntimeException("[DATAPULSE] Impossible de charger le Domain Pack YAML", e);
         }
     }

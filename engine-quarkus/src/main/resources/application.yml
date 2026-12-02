@@ -7,7 +7,7 @@ quarkus:
     username: ${DATAPULSE_DB_USER:datapulse_ro}
     password: ${DATAPULSE_DB_PASSWORD:datapulse_ro_pwd}
     jdbc:
-      url: ${DATAPULSE_DB_URL:jdbc:postgresql://localhost:5432/datapulse}
+      url: ${DATAPULSE_DB_URL:jdbc:postgresql://localhost:5433/datapulse}
     devservices:
       enabled: false
   log:

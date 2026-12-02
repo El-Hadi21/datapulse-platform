@@ -25,7 +25,7 @@ public class AllowedTablesRule implements SqlSecurityRule {
         Set<String> tableNames = tablesNamesFinder.getTables(statement);
 
         if (tableNames == null || tableNames.isEmpty()) {
-            LOG.warn("[DATAPULSE] Requete SQL rejetee : aucune table autorisee detectee.");
+            LOG.warn("[DATAPULSE] SQL query rejected: no allowed table detected.");
             throw new SqlSecurityException(
                     "La requete doit cibler au moins une table autorisee du Domain Pack.");
         }
@@ -34,7 +34,7 @@ public class AllowedTablesRule implements SqlSecurityRule {
             String normalizedTableName = extractAndValidateTableName(tableName);
 
             if (!allowedTables.contains(normalizedTableName)) {
-                LOG.warnf("[DATAPULSE] Table SQL interdite : %s", normalizedTableName);
+                LOG.warnf("[DATAPULSE] Forbidden SQL table: %s", normalizedTableName);
                 throw new SqlSecurityException("Table SQL interdite : " + normalizedTableName);
             }
         }
@@ -53,7 +53,7 @@ public class AllowedTablesRule implements SqlSecurityRule {
         if (schemaSeparator >= 0) {
             String schema = cleaned.substring(0, schemaSeparator);
             if (!DEFAULT_SCHEMA.equals(schema)) {
-                LOG.warnf("[DATAPULSE] Schema SQL interdit : %s", schema);
+                LOG.warnf("[DATAPULSE] Forbidden SQL schema: %s", schema);
                 throw new SqlSecurityException("Schema SQL interdit : " + schema);
             }
             return cleaned.substring(schemaSeparator + 1);

@@ -57,14 +57,14 @@ public class ReadOnlySqlExecutor {
                 List<Map<String,Object>> rows = extractRows(resultSet, columns);
                 long executionTimeMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startNanos);
 
-                LOG.infof("[DATAPULSE] Requete executee avec succes : %d ligne(s) en %d ms",
+                LOG.infof("[DATAPULSE] Query executed successfully: %d row(s) in %d ms",
                         rows.size(), executionTimeMs);
 
                 return new QueryResult(sanitizedSql, columns, rows, rows.size(), executionTimeMs);
             }
 
         } catch (SQLException e) {
-            LOG.errorf(e, "[DATAPULSE] Erreur SQL lors de l'execution de la requete : %s", sanitizedSql);
+            LOG.errorf(e, "[DATAPULSE] SQL error while executing query: %s", sanitizedSql);
             throw new QueryExecutionException("Erreur lors de l'execution SQL : " + e.getMessage(), e);
         }
     }

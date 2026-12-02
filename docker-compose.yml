@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: datapulse_admin
       POSTGRES_PASSWORD: datapulse_admin_pwd
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./data-warehouse/raw/olist:/data/raw/olist:ro

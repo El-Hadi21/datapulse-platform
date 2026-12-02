@@ -34,18 +34,18 @@ public class LimitInjectionRule implements SqlSecurityRule {
                 sanitizedLimit.setOffset(limit.getOffset());
             }
             select.setLimit(sanitizedLimit);
-            LOG.debugf("[DATAPULSE] LIMIT force automatiquement a : %d", maxLimit);
+            LOG.debugf("[DATAPULSE] LIMIT automatically enforced to: %d", maxLimit);
             return;
         }
 
         if (!(limit.getRowCount() instanceof LongValue rowCount)) {
-            LOG.warnf("[DATAPULSE] Expression LIMIT non numerique remplacee par : %d", maxLimit);
+            LOG.warnf("[DATAPULSE] Non-numeric LIMIT expression replaced with: %d", maxLimit);
             limit.setRowCount(new LongValue(maxLimit));
             return;
         }
 
         if (rowCount.getValue() <= 0 || rowCount.getValue() > maxLimit) {
-            LOG.warnf("[DATAPULSE] LIMIT plafonne : %d -> %d", rowCount.getValue(), maxLimit);
+            LOG.warnf("[DATAPULSE] LIMIT capped: %d -> %d", rowCount.getValue(), maxLimit);
             limit.setRowCount(new LongValue(maxLimit));
         }
     }
