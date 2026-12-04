@@ -1,5 +1,10 @@
+datapulse:
+  domain:
+    pack-path: ../domain-packs/olist-ecommerce/semantic-dictionary.yaml
+  rag:
+    auto-index-on-startup: true
+
 quarkus:
-  # Configuration du serveur HTTP
   http:
     port: 8080
   datasource:
@@ -10,6 +15,29 @@ quarkus:
       url: ${DATAPULSE_DB_URL:jdbc:postgresql://localhost:5433/datapulse}
     devservices:
       enabled: false
+    rag:
+      db-kind: postgresql
+      username: ${DATAPULSE_RAG_DB_USER:datapulse_rag}
+      password: ${DATAPULSE_RAG_DB_PASSWORD:datapulse_rag_pwd}
+      jdbc:
+        url: ${DATAPULSE_RAG_DB_URL:jdbc:postgresql://localhost:5433/datapulse?currentSchema=ai_rag,public}
+      devservices:
+        enabled: false
+  langchain4j:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      timeout: ${OLLAMA_TIMEOUT:75s}
+      chat-model:
+        model-id: ${OLLAMA_CHAT_MODEL:qwen2.5-coder:3b}
+        temperature: 0.0
+      embedding-model:
+        model-id: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+    pgvector:
+      datasource: rag
+      table: semantic_embeddings
+      dimension: 768
+      create-table: true
+      register-vector-pg-extension: false
   log:
     level: INFO
     console:
@@ -18,6 +46,13 @@ quarkus:
       "com.ilias.datapulse":
         level: DEBUG
 
-datapulse:
-  domain:
-    pack-path: ../domain-packs/olist-ecommerce/semantic-dictionary.yaml
+"%test":
+  datapulse:
+    rag:
+      auto-index-on-startup: false
+  quarkus:
+    devservices:
+      enabled: false
+    langchain4j:
+      pgvector:
+        create-table: false

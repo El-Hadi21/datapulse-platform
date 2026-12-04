@@ -15,3 +15,7 @@ data-warehouse/raw/
 Thumbs.db
 *.log
 DockerCmdForDependcies.txt
+# Variables d'environnement locales (IPs, mots de passe, tokens)
+.env
+.env.*
+!.env.example
